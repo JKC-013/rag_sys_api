@@ -1,0 +1,19 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+      - /app/temp_uploads
+    restart: always
+
+# Optional: Uncomment if you want to run Qdrant locally during development
+#  qdrant:
+#    image: qdrant/qdrant:latest
+#    ports:
+#      - "6333:6333"
+#    volumes:
+#      - ./qdrant_data:/qdrant/storage

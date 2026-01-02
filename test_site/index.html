@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PEAK Green Development | Dream Homes</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --gold: #E6B325;
+            --beige: #F5F5F0;
+            --dark: #333;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--beige);
+            color: var(--dark);
+        }
+
+        header {
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        nav a {
+            margin-left: 30px;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .hero {
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            padding: 0 100px;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+            display: block;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            margin-bottom: 40px;
+        }
+
+        .cta-btn {
+            background-color: var(--gold);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .cta-btn:hover {
+            background-color: #d4a21d;
+            box-shadow: 0 10px 20px rgba(230, 179, 37, 0.3);
+        }
+
+        .floating-image {
+            position: absolute;
+            right: 100px;
+            width: 40%;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">PEAK</div>
+        <nav>
+            <a href="#">About Us</a>
+            <a href="#">Product</a>
+            <a href="#">Works</a>
+            <a href="#">Help</a>
+            <a href="#">Price</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>YOUR <span>DREAM HOUSE</span> COME TRUE</h1>
+            <p>Create your perfect home in 10 minutes. Render your dream with stunning visual in 10 seconds.</p>
+            <a href="#" class="cta-btn">Start Designing &rarr;</a>
+        </div>
+        <img src="https://images.unsplash.com/photo-1600585154340-be6199f7d009?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80"
+            alt="Modern House" class="floating-image">
+    </section>
+
+    <!-- API Demonstration Section -->
+    <section style="padding: 100px; background: white;">
+        <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 30px;">Custom API
+            <span>Usage</span>
+        </h2>
+        <p style="margin-bottom: 30px;">This demonstrates how you can call the Chatbot API directly without using the
+            pre-built widget.</p>
+
+        <div style="display: flex; gap: 20px; align-items: center; margin-bottom: 20px;">
+            <input type="text" id="custom-query" placeholder="Type a custom question..."
+                style="padding: 12px 20px; border-radius: 30px; border: 1px solid #ddd; flex: 1; font-family: inherit;">
+            <button id="run-custom-query" class="cta-btn" style="border: none; cursor: pointer;">Call API</button>
+        </div>
+
+        <div id="api-response-box"
+            style="padding: 30px; background: var(--beige); border-radius: 20px; min-height: 50px; font-family: monospace; font-size: 0.9rem; white-space: pre-wrap; color: #555;">
+            API response will appear here...
+        </div>
+    </section>
+
+    <!-- Chatbot Widget Integration -->
+    <script>
+        window.RAG_BOT_CONFIG = {
+            apiUrl: "http://localhost:8000"
+        };
+    </script>
+    <script src="api_client.js"></script>
+    <script src="../widget/widget.js"></script>
+
+    <!-- Custom API Call Demonstration -->
+    <script>
+        document.getElementById('run-custom-query').addEventListener('click', async () => {
+            const input = document.getElementById('custom-query');
+            const box = document.getElementById('api-response-box');
+            const question = input.value.trim();
+
+            if (!question) return;
+
+            box.textContent = "Calling API...";
+            try {
+                const data = await PEAK_API.query(question);
+                box.textContent = JSON.stringify(data, null, 2);
+            } catch (e) {
+                box.textContent = "Error: " + e.message;
+            }
+        });
+    </script>
+
+</body>
+
+</html>
